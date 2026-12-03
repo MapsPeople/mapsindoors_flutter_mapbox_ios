@@ -96,6 +96,10 @@ class FLNativeView: NSObject, FlutterPlatformView, FlutterMapView {
                 mapsIndoorsData?.directionsRenderer = nil
                 mapsIndoorsData?.mapControlMethodChannel?.invokeMethod("create", arguments: nil)
                 mapControl.floorSelector = mapsIndoorsData?.floorSelector
+            } else {
+                mapsIndoorsData?.reportMapControlFailure(
+                    code: MPErrorCode.unknownError,
+                    message: "MapsIndoors could not create a map control for the Mapbox map.")
             }
         }
     }
